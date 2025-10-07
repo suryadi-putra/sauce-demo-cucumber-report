@@ -1,0 +1,10 @@
+node_modules/
+cypress/screenshots/
+cypress/downloads/
+cypress/reports/
+cypress.env.json
+.env
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
