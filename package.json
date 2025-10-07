@@ -1,0 +1,22 @@
+{
+  "name": "sauce-demo-cucumber-report",
+  "version": "1.0.0",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:ss": "cypress run --env ss=all",
+    "test:ss:report": "powershell -Command \"cypress run --env ss=all; node .\\scripts\\generate-cucumber-report.js\""
+
+  },
+  "devDependencies": {
+    "cypress": "^15.3.0",
+    "@badeball/cypress-cucumber-preprocessor": "^23.2.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.6",
+    "esbuild": "^0.25.10",
+    "multiple-cucumber-html-reporter": "^3.9.3"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": ["cypress/e2e/step_definitions/**/*.{js,ts}"],
+    "json": { "enabled": true, "output": "cypress/reports/cucumber-json/report.json" }
+  }
+}
